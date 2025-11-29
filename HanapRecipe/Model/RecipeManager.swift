@@ -6,12 +6,12 @@ protocol RecipeManagerDelegate{
 }
 
 struct RecipeManager {
-    let recipeURL = "https://forkify-api.herokuapp.com/api/search?"
+    let recipeURL = "https://api.spoonacular.com/recipes/complexSearch?apiKey=b359737da6c74eb6ba76af1bc6b04207"
     
     var delegate: RecipeManagerDelegate?
     
     func fetchRecipe(recipeName: String) {
-        let urlString = "\(recipeURL)&q=\(recipeName)"
+        let urlString = "\(recipeURL)&query=\(recipeName)"
         performRequest(with: urlString)
     }
     
@@ -42,8 +42,8 @@ struct RecipeManager {
         let decoder = JSONDecoder()
         do {
             let decoderData = try decoder.decode(RecipeData.self, from: recipeData)
-            let recipeModel = decoderData.recipes.map { recipe in
-                RecipeModel(title: recipe.title, id: recipe.recipe_id, imageUrl: recipe.image_url)
+            let recipeModel = decoderData.results.map { recipe in
+                RecipeModel(title: recipe.title, id: recipe.id, imageUrl: recipe.image)
             }
             return recipeModel
         } catch {

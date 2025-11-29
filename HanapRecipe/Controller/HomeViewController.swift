@@ -9,10 +9,25 @@ import UIKit
 
 class HomeViewController: UIViewController {
 
+//    @IBOutlet weak var overlayView: UIView!
     @IBOutlet weak var titleLabel: UILabel!
+    @IBOutlet weak var stackView: UIStackView!
+    @IBOutlet weak var bottomView: UIView!
+    @IBOutlet weak var topView: UIView!
+    
+    
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+//        view.backgroundColor = .black
+        
+//         2. Dark Overlay
+        stackView.backgroundColor = UIColor.black.withAlphaComponent(0.5) // change 0.3–0.7
+        bottomView.backgroundColor = UIColor.black.withAlphaComponent(0.5) // change 0.3–0.7
+        topView.backgroundColor = UIColor.black.withAlphaComponent(0.5) // change 0.3–0.7
+
+
 
     }
     

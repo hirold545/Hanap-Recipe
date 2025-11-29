@@ -13,25 +13,46 @@ class RecipeViewController: UIViewController {
 
     @IBOutlet weak var searchContainer: UIView!
     @IBOutlet weak var searchBar: UISearchBar!
-    @IBOutlet weak var categoryStackView: UIStackView!
+    @IBOutlet weak var categoryCollectionView: UICollectionView!
     @IBOutlet weak var collectionView: UICollectionView!
     
-    let categories = ["All", "Chicken", "Pork", "Beef", "Fish"]
+    
+    let categories = ["All","African", "Asian", "American", "British", "Cajun", "Caribbean", "Chinese", "Eastern European", "European", "French", "German", "Greek", "Indian", "Irish", "Italian", "Japanese", "Jewish", "Korean", "Latin American", "Mediterranean", "Mexican", "Middle Eastern", "Nordic", "Southern", "Spanish", "Thai", "Vietnamese"]
+
+    var selectedCategoryIndex = 0
     
     var recipes: [RecipeModel] = []
     var recipeManager = RecipeManager()
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
         setupUI()
         
         searchBar.delegate = self
         recipeManager.delegate = self
+        
+        collectionView.dataSource = self
+        collectionView.delegate = self
+        categoryCollectionView.dataSource = self
+        categoryCollectionView.delegate = self
     
         collectionView.reloadData()
         
 
     }
+    
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        
+        if let layout = collectionView.collectionViewLayout as? UICollectionViewFlowLayout {
+//            let spacing: CGFloat = 5
+//            layout.minimumInteritemSpacing = spacing  // between columns
+            layout.minimumLineSpacing = 40    // between rows
+//            layout.sectionInset = UIEdgeInsets(top: spacing, left: spacing, bottom: spacing, right: spacing)
+        }
+    }
+
     
 }
 
@@ -39,15 +60,15 @@ class RecipeViewController: UIViewController {
 
 extension RecipeViewController : UISearchBarDelegate {
     
+    func searchBarTextDidBeginEditing(_ searchBar: UISearchBar) {
+        performSegue(withIdentifier: "gotoSearch", sender: self)
+    }
+    
     func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
         if let searchText = searchBar.text {
             recipeManager.fetchRecipe(recipeName: searchText)
         }
         searchBar.resignFirstResponder()
-        for case let button as UIButton in categoryStackView.arrangedSubviews {
-            button.backgroundColor = UIColor(white: 0.9, alpha: 0.4)
-            button.setTitleColor(.darkGray, for: .normal)
-        }
     }
     
 }
@@ -72,7 +93,7 @@ extension RecipeViewController: UICollectionViewDelegateFlowLayout, UICollection
         // Make text field background clear
         
         if let textField = searchBar.value(forKey: "searchField") as? UITextField{
-            textField.backgroundColor = UIColor.white.withAlphaComponent(0.2)
+            textField.backgroundColor = UIColor(red: 246/255, green: 246/255, blue: 246/255, alpha: 1.0)
             // light transparent white
             textField.clipsToBounds = true
             textField.textColor = .darkGray
@@ -84,73 +105,82 @@ extension RecipeViewController: UICollectionViewDelegateFlowLayout, UICollection
             textField.layer.cornerRadius = 12
         }
 
-    
-        categoryStackView.spacing = 10
-        categoryStackView.distribution = .fillEqually
-        
-        for cat in categories {
-            let button = UIButton(type: .system)
-            button.setTitle(cat, for: .normal)
-            button.setTitleColor(.darkGray, for: .normal)
-            button.backgroundColor = UIColor(white: 0.9, alpha: 0.4)
-            button.layer.cornerRadius = 20
-            
-            button.addTarget(self, action: #selector(categoryButtonTapped(_:)), for: .touchUpInside)
-            
-            categoryStackView.addArrangedSubview(button)
-        }
-        
         collectionView.backgroundColor = .clear
-//        view.backgroundColor = UIColor(named: "BeigeBackground") // your main color
-
-        collectionView.dataSource = self
-        collectionView.delegate = self
 
     }
     
-    @objc func categoryButtonTapped(_ sender: UIButton) {
-        // Deselect all buttons
-        for case let button as UIButton in categoryStackView.arrangedSubviews {
-            button.backgroundColor = UIColor(white: 0.9, alpha: 0.4)
-            button.setTitleColor(.darkGray, for: .normal)
-        }
-        // Select tapped button
-        sender.backgroundColor = .systemGreen
-        sender.setTitleColor(.white, for: .normal)
-        recipeManager.fetchRecipe(recipeName: (sender.titleLabel?.text)!)
-    }
+
     
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return recipes.count
+        
+        if collectionView == categoryCollectionView {
+            return categories.count
+        } else {
+            return recipes.count
+        }
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "RecipeCell", for: indexPath) as! RecipeCell
-        let recipe = recipes[indexPath.item]
-        cell.titleLabel.text = recipe.title
+        
+        if collectionView == categoryCollectionView {
+            let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "CategoryCell", for: indexPath) as! CategoryCell
+            let text = categories[indexPath.item]
+            
+            let isSelected = indexPath.item == selectedCategoryIndex
+            cell.configure(text: text, isSelected: isSelected)
+            return cell
 
-        cell.recipeImageView.sd_setImage(with: URL(string: recipe.imageUrl)!)
-        return cell
+        } else {
+            let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "RecipeCell", for: indexPath) as! RecipeCell
+            let recipe = recipes[indexPath.item]
+            cell.titleLabel.text = recipe.title
+            
+            cell.recipeImageView.sd_setImage(with: URL(string: recipe.imageUrl)!)
+            return cell
+        }
     }
     
     func collectionView(_ collectionView: UICollectionView,
                         layout collectionViewLayout: UICollectionViewLayout,
                         sizeForItemAt indexPath: IndexPath) -> CGSize {
-        let layout = collectionViewLayout as! UICollectionViewFlowLayout
-        let sectionInsets = layout.sectionInset
-        let spacing = layout.minimumInteritemSpacing
-        let totalSpacing = sectionInsets.left + sectionInsets.right + spacing
         
-        let availableWidth = collectionView.bounds.width - totalSpacing
-        let width = availableWidth / 2
-        
-        layout.collectionView?.backgroundColor = .clear
-        
-        return CGSize(width: width, height: 200)
+        if collectionView == categoryCollectionView {
+            
+            let layout = categoryCollectionView.collectionViewLayout as! UICollectionViewFlowLayout
+            layout.minimumLineSpacing = 10
+            layout.sectionInset = UIEdgeInsets(top: 0, left: 10, bottom: 0, right: 10)
+            layout.estimatedItemSize = .zero
+            let fixedWidth: CGFloat = 100  // choose your desired width
+            let fixedHeight: CGFloat = 37
+
+            return CGSize(width: fixedWidth, height: fixedHeight)
+            
+        } else {
+            
+            let layout = collectionViewLayout as! UICollectionViewFlowLayout
+            let sectionInsets = layout.sectionInset
+            let spacing: CGFloat = 30
+            let totalSpacing = sectionInsets.left + sectionInsets.right + spacing
+            
+            let availableWidth = collectionView.bounds.width - totalSpacing
+            let width = availableWidth / 2
+            
+            layout.collectionView?.backgroundColor = .clear
+            
+            
+            return CGSize(width: width, height: 225)
+        }
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        if collectionView == categoryCollectionView {
+            selectedCategoryIndex = indexPath.item
+            categoryCollectionView.reloadData()
+            let text = categories[indexPath.row]
+            recipeManager.fetchRecipe(recipeName: text)
+        }
     }
 
-    
-    
 }
 
 

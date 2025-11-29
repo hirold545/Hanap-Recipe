@@ -1,11 +1,11 @@
 import Foundation
 
 struct RecipeData: Codable {
-    let recipes : [Recipe]
+    let results : [Recipe]
 }
 
 struct Recipe: Codable {
     let title: String
-    let recipe_id: String
-    let image_url: String
+    let id: Int
+    let image: String
 }
