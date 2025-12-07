@@ -3,6 +3,7 @@
     <device id="retina6_9" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
+        <capability name="Image references" minToolsVersion="12.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="collection view cell content view" minToolsVersion="11.0"/>
@@ -185,7 +186,7 @@ to cook better food!</string>
                                                 </constraints>
                                             </imageView>
                                         </subviews>
-                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <constraints>
                                             <constraint firstItem="w5k-cP-eId" firstAttribute="leading" secondItem="auK-Dv-lUs" secondAttribute="leading" constant="10" id="8SL-2l-lor"/>
                                             <constraint firstItem="w5k-cP-eId" firstAttribute="top" secondItem="auK-Dv-lUs" secondAttribute="top" constant="10" id="SF2-dj-wb3"/>
@@ -201,6 +202,7 @@ to cook better food!</string>
                                     <searchBar contentMode="redraw" translatesAutoresizingMaskIntoConstraints="NO" id="FSr-yQ-ZzI">
                                         <rect key="frame" x="0.0" y="0.0" width="300" height="63"/>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <color key="tintColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <textInputTraits key="textInputTraits"/>
                                         <connections>
                                             <outlet property="delegate" destination="X3S-Xo-ya2" id="3mk-W4-Zal"/>
@@ -214,12 +216,19 @@ to cook better food!</string>
                                                 <color key="backgroundColor" red="0.1131736711" green="0.58377474549999997" blue="0.4608904123" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                 <rect key="contentStretch" x="1" y="1" width="1" height="1"/>
                                                 <state key="normal" title="Button"/>
-                                                <buttonConfiguration key="configuration" style="plain" title="Filter">
+                                                <buttonConfiguration key="configuration" style="plain">
+                                                    <imageReference key="image" image="line.3.horizontal.decrease" catalog="system" symbolScale="large" renderingMode="hierarchical">
+                                                        <hierarchicalColors>
+                                                            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                            <color systemColor="secondaryLabelColor"/>
+                                                            <color systemColor="tertiaryLabelColor"/>
+                                                        </hierarchicalColors>
+                                                    </imageReference>
                                                     <color key="baseForegroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 </buttonConfiguration>
                                             </button>
                                         </subviews>
-                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <constraints>
                                             <constraint firstItem="CP7-Oy-U9D" firstAttribute="top" secondItem="4kC-Hd-Wyx" secondAttribute="top" constant="10" id="YSj-Nn-dKw"/>
                                             <constraint firstAttribute="width" constant="60" id="Yvq-HL-abc"/>
@@ -229,13 +238,14 @@ to cook better food!</string>
                                         </constraints>
                                     </view>
                                 </subviews>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="63" id="vhb-IW-y7V"/>
                                 </constraints>
                             </stackView>
                             <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="we7-H9-mtL">
                                 <rect key="frame" x="30" y="273.33333333333331" width="410" height="50"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="50" id="6wg-eY-HKu"/>
                                 </constraints>
@@ -267,6 +277,7 @@ to cook better food!</string>
                                                 <constraint firstAttribute="trailing" secondItem="eqh-kw-xVD" secondAttribute="trailing" constant="10" id="ulb-gD-xoV"/>
                                             </constraints>
                                         </collectionViewCellContentView>
+                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <size key="customSize" width="146" height="49"/>
                                         <connections>
                                             <outlet property="titleLabel2" destination="eqh-kw-xVD" id="ooV-E2-0ZR"/>
@@ -274,32 +285,59 @@ to cook better food!</string>
                                     </collectionViewCell>
                                 </cells>
                             </collectionView>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleAspectFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="gjz-b1-gyY">
+                                <rect key="frame" x="30" y="343.33333333333326" width="410" height="349.66666666666674"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="9LV-cm-6Vz">
+                                    <size key="itemSize" width="240" height="261"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                </collectionViewFlowLayout>
+                                <cells>
+                                    <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="top" id="pnS-vZ-WNw">
+                                        <rect key="frame" x="0.0" y="44.333333333333336" width="240" height="261"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleAspectFill" insetsLayoutMarginsFromSafeArea="NO" id="8qP-jg-N7T">
+                                            <rect key="frame" x="0.0" y="0.0" width="240" height="261"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                        </collectionViewCellContentView>
+                                        <size key="customSize" width="240" height="261"/>
+                                    </collectionViewCell>
+                                </cells>
+                            </collectionView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="iKw-k5-wHy"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" red="0.96266549830000003" green="0.96266549830000003" blue="0.96266549830000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
+                            <constraint firstItem="iKw-k5-wHy" firstAttribute="trailing" secondItem="gjz-b1-gyY" secondAttribute="trailing" id="2V6-37-wFm"/>
                             <constraint firstItem="5nM-zO-ek2" firstAttribute="top" secondItem="rB5-DN-A3F" secondAttribute="bottom" constant="20" id="9d2-AB-b3U"/>
                             <constraint firstItem="iKw-k5-wHy" firstAttribute="trailing" secondItem="we7-H9-mtL" secondAttribute="trailing" id="JXh-0D-npH"/>
                             <constraint firstItem="we7-H9-mtL" firstAttribute="leading" secondItem="iKw-k5-wHy" secondAttribute="leading" constant="30" id="Wfi-Wn-a7B"/>
                             <constraint firstItem="rB5-DN-A3F" firstAttribute="top" secondItem="iKw-k5-wHy" secondAttribute="top" constant="5" id="ZLy-Ft-Ufk"/>
                             <constraint firstItem="we7-H9-mtL" firstAttribute="top" secondItem="5nM-zO-ek2" secondAttribute="bottom" constant="20" id="cxS-FN-Cqm"/>
+                            <constraint firstItem="gjz-b1-gyY" firstAttribute="top" secondItem="we7-H9-mtL" secondAttribute="bottom" constant="20" id="d3d-bb-QYg"/>
                             <constraint firstItem="rB5-DN-A3F" firstAttribute="leading" secondItem="iKw-k5-wHy" secondAttribute="leading" constant="30" id="e5b-66-JCU"/>
+                            <constraint firstItem="iKw-k5-wHy" firstAttribute="bottom" secondItem="gjz-b1-gyY" secondAttribute="bottom" constant="180" id="jvk-WF-8Kd"/>
                             <constraint firstItem="iKw-k5-wHy" firstAttribute="trailing" secondItem="5nM-zO-ek2" secondAttribute="trailing" constant="30" id="kVU-CN-sdF"/>
                             <constraint firstItem="5nM-zO-ek2" firstAttribute="leading" secondItem="iKw-k5-wHy" secondAttribute="leading" constant="30" id="pdy-DT-3mc"/>
                             <constraint firstItem="iKw-k5-wHy" firstAttribute="trailing" secondItem="rB5-DN-A3F" secondAttribute="trailing" constant="30" id="qaz-6n-8VA"/>
+                            <constraint firstItem="gjz-b1-gyY" firstAttribute="leading" secondItem="iKw-k5-wHy" secondAttribute="leading" constant="30" id="xfz-FC-jxM"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" largeTitleDisplayMode="always" style="editor" id="pLU-ZE-aDr"/>
                     <connections>
                         <outlet property="categoryCollectionView" destination="we7-H9-mtL" id="jgf-0u-DuQ"/>
                         <outlet property="filterButton" destination="CP7-Oy-U9D" id="dHf-Hn-5n7"/>
+                        <outlet property="newRecipeCategoryCollectionView" destination="gjz-b1-gyY" id="gPi-HI-bEb"/>
                         <outlet property="profileImage" destination="w5k-cP-eId" id="pqg-6F-BQA"/>
                         <outlet property="searchBar" destination="FSr-yQ-ZzI" id="efj-Pb-RkL"/>
+                        <segue destination="oqx-p3-u7L" kind="show" identifier="gotoSearch" id="qgb-LE-4AK"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="QaR-yx-oR1" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="49.090909090909093" y="612.55230125523019"/>
+            <point key="canvasLocation" x="825" y="569"/>
         </scene>
         <!--Home-->
         <scene sceneID="3KA-Cr-dwO">
@@ -314,7 +352,7 @@ to cook better food!</string>
                                 <subviews>
                                     <searchBar contentMode="redraw" placeholder="Search" translatesAutoresizingMaskIntoConstraints="NO" id="IKe-5a-adP">
                                         <rect key="frame" x="0.0" y="0.0" width="400" height="60"/>
-                                        <color key="backgroundColor" red="0.79588896040000001" green="0.79588896040000001" blue="0.79588896040000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <color key="backgroundColor" red="0.88358265160000005" green="0.88358265160000005" blue="0.88358265160000005" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         <color key="barTintColor" red="0.96607202290000005" green="0.96607202290000005" blue="0.96607202290000005" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         <textInputTraits key="textInputTraits"/>
                                         <connections>
@@ -477,12 +515,11 @@ to cook better food!</string>
                         <outlet property="collectionView" destination="ywq-UB-ZWp" id="Ubc-Fo-ecc"/>
                         <outlet property="searchBar" destination="IKe-5a-adP" id="ssF-d1-aPg"/>
                         <outlet property="searchContainer" destination="gih-Tp-T7E" id="86U-ae-ZZj"/>
-                        <segue destination="X3S-Xo-ya2" kind="show" identifier="gotoSearch" id="e8C-dR-v8h"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="TjC-Nh-uIM" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="825" y="613"/>
+            <point key="canvasLocation" x="825" y="1310"/>
         </scene>
         <!--View Controller-->
         <scene sceneID="Lfm-kd-ado">
@@ -573,7 +610,7 @@ to cook better food!</string>
                         <autoresizingMask key="autoresizingMask"/>
                     </toolbar>
                     <connections>
-                        <segue destination="oqx-p3-u7L" kind="relationship" relationship="rootViewController" id="Bm8-W8-19c"/>
+                        <segue destination="X3S-Xo-ya2" kind="relationship" relationship="rootViewController" id="7mz-B5-IAN"/>
                     </connections>
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Zbs-yC-z1j" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -662,18 +699,22 @@ to cook better food!</string>
         <image name="chopped-scallions-cayenne-pepper-cup-black-cement" width="4024" height="6048"/>
         <image name="hirold (1)" width="32" height="32"/>
         <image name="home_24pt_1x" width="24" height="24"/>
+        <image name="line.3.horizontal.decrease" catalog="system" width="128" height="73"/>
         <image name="user_24pt_1x" width="24" height="24"/>
         <systemColor name="secondaryLabelColor">
-            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
         <systemColor name="systemGray5Color">
-            <color red="0.89803921568627454" green="0.89803921568627454" blue="0.91764705882352937" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.8980392157" green="0.8980392157" blue="0.91764705879999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
         <systemColor name="systemGrayColor">
-            <color red="0.55686274509803924" green="0.55686274509803924" blue="0.57647058823529407" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.5568627451" green="0.5568627451" blue="0.57647058819999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="tertiaryLabelColor">
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.29803921570000003" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
         <systemColor name="underPageBackgroundColor">
             <color red="0.70980392156862748" green="0.71764705882352942" blue="0.74117647058823533" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>

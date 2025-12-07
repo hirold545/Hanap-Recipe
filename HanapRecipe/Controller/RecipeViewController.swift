@@ -60,10 +60,6 @@ class RecipeViewController: UIViewController {
 
 extension RecipeViewController : UISearchBarDelegate {
     
-    func searchBarTextDidBeginEditing(_ searchBar: UISearchBar) {
-        performSegue(withIdentifier: "gotoSearch", sender: self)
-    }
-    
     func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
         if let searchText = searchBar.text {
             recipeManager.fetchRecipe(recipeName: searchText)
@@ -149,7 +145,7 @@ extension RecipeViewController: UICollectionViewDelegateFlowLayout, UICollection
             let layout = categoryCollectionView.collectionViewLayout as! UICollectionViewFlowLayout
             layout.minimumLineSpacing = 10
             layout.sectionInset = UIEdgeInsets(top: 0, left: 10, bottom: 0, right: 10)
-            layout.estimatedItemSize = .zero
+            layout.estimatedItemSize = .zero	
             let fixedWidth: CGFloat = 100  // choose your desired width
             let fixedHeight: CGFloat = 37
 
